@@ -1,6 +1,6 @@
 # Uttam Singh, portfolio
 
-Personal portfolio and analytics site. Next.js 16, React 19, TypeScript, Tailwind CSS 4, Framer Motion, Lucide. Fully static, no backend, no secrets, no environment variables required.
+Personal portfolio and analytics site. Next.js 16, React 19, TypeScript, Tailwind CSS 4, Framer Motion, Lucide. Fully static, no backend, no secrets. One optional environment variable, below.
 
 ## Run
 
@@ -48,3 +48,11 @@ See `docs/CONTENT_DEPENDENCIES.md` for everything still needed and `DECISIONS.md
 3. Add `NEXT_PUBLIC_SITE_URL` with the final URL (for canonical links, sitemap and Open Graph).
 4. Deploy, then run the Playwright suite against the production URL by setting `baseURL`.
 5. Optional: add a custom domain in Vercel project settings.
+
+## Search and analytics (all free)
+
+1. In Vercel, open the project, then Analytics and Speed Insights, and enable both. They start collecting on the next deploy.
+2. In [Google Search Console](https://search.google.com/search-console), add a URL-prefix property for the live site and choose the HTML tag method. Copy only the `content` value.
+3. In Vercel, Settings, Environment Variables, add `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` with that value, redeploy, then press Verify.
+4. In Search Console, submit `sitemap.xml` and use URL inspection, Request indexing, on the home page.
+5. If you move to another domain, set `NEXT_PUBLIC_SITE_URL` to it so canonical links and the sitemap follow.

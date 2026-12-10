@@ -3,34 +3,36 @@ import { ArrowUpRight } from "lucide-react";
 import { Github } from "./ui/BrandIcons";
 import type { Project } from "@/content/types";
 import { Chips, ExternalLink, StatusBadge } from "./ui/primitives";
+import { ProjectArt } from "./ProjectArt";
 
-/** Editorial list row used on Home and Work. The whole title is the case-study link. */
+/** Project card used on Home and Work. The title is the case-study link and covers the card. */
 export function ProjectRow({ project: p }: { project: Project }) {
   return (
-    <article className="group grid gap-5 border-t border-line py-9 first:border-t-0 md:grid-cols-[1fr_1.1fr] md:gap-12" data-testid="project-row" data-slug={p.slug}>
-      <div>
-        <p className="text-sm text-muted">{p.cluster}</p>
-        <h3 className="serif mt-1 text-[clamp(1.6rem,2.8vw,2.1rem)] leading-tight tracking-tight">
-          <Link href={`/projects/${p.slug}`} className="inline-flex items-start gap-2 hover:text-accent">
+    <article className="work-card group reveal" data-testid="project-row" data-slug={p.slug}>
+      <div className="work-art relative aspect-[40/17] overflow-hidden">
+        <ProjectArt cluster={p.cluster} seed={p.slug} />
+        <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-[#0b1f4b]">{p.cluster}</span>
+      </div>
+      <div className="flex flex-1 flex-col p-6 sm:p-7">
+        <h3 className="serif text-[clamp(1.5rem,2.4vw,1.9rem)] font-extrabold leading-tight tracking-tight">
+          <Link href={`/projects/${p.slug}`} className="inline-flex items-start gap-2 after:absolute after:inset-0 after:content-[''] group-hover:text-accent">
             {p.title}
-            <ArrowUpRight size={20} className="mt-2 shrink-0 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+            <ArrowUpRight size={22} className="mt-1.5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
           </Link>
         </h3>
-        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
+        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
           <StatusBadge status={p.status} />
           <span className="text-sm text-muted">{p.collaboration === "collaborative" ? "Team project" : "Individual project"}</span>
+          {p.ranking !== "Featured" && <span className="chip">{p.ranking}</span>}
         </div>
-        <p className="mt-2 text-sm"><span className="chip">{p.ranking}</span></p>
-      </div>
-      <div>
-        <p className="max-w-[56ch] text-muted">{p.shortDescription}</p>
-        <div className="mt-4"><Chips items={p.technologies} /></div>
-        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.95rem]">
-          <Link href={`/projects/${p.slug}`} className="link-quiet">Read the case study</Link>
+        <p className="mt-4 text-muted">{p.shortDescription}</p>
+        <div className="mt-5"><Chips items={p.technologies} /></div>
+        <div className="relative z-10 mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-6 text-[0.95rem]">
+          <Link href={`/projects/${p.slug}`} className="font-semibold text-accent hover:underline">Read the case study</Link>
           {p.repositoryUrl ? (
             <ExternalLink href={p.repositoryUrl} className="link-quiet"><Github size={15} aria-hidden /> Repository</ExternalLink>
           ) : (
-            <span className="text-muted">{p.status === "In Progress" ? "Repository private for now" : "No repository available"}</span>
+            <span className="text-sm text-muted">{p.status === "In Progress" ? "Repository private for now" : "No repository available"}</span>
           )}
         </div>
       </div>

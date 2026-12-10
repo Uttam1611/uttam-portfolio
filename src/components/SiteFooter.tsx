@@ -5,10 +5,11 @@ import { asOf } from "@/lib/metrics";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-28 border-t border-line">
+    <footer className="band mt-28">
       <div className="wrap flex flex-col gap-6 py-10 text-[0.95rem] text-muted sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <p className="font-medium text-ink">{site.name}</p>
+          <p className="serif text-2xl font-extrabold text-ink">{site.name}</p>
+          <p className="text-ink">AI / ML Engineer</p>
           <p>{site.location}</p>
           <p className="mt-3 max-w-[44ch]">Everything on this site is drawn from structured records. Anything not yet confirmed is marked as such.</p>
         </div>
