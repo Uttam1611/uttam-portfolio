@@ -43,7 +43,6 @@ export function Hero({ resume }: { resume: boolean }) {
 
         <figure className="order-1 mx-auto w-full max-w-[12rem] sm:max-w-[20rem] lg:order-2 lg:max-w-[23rem] lg:justify-self-end">
           <div className="relative">
-            <div aria-hidden className="absolute -right-3 -bottom-3 h-full w-full rounded-[28px] bg-accent sm:-right-4 sm:-bottom-4" />
             <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-band-2 ring-1 ring-white/15" style={{ background: "var(--band-2)" }}>
               <Image src={portrait.file} alt={portrait.alt} fill priority sizes="(min-width: 1024px) 368px, 320px" className="object-cover object-[50%_20%]" />
             </div>
