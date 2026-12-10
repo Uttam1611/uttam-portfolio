@@ -10,6 +10,9 @@ import { MotionRoot } from "@/components/MotionRoot";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { skills } from "@/content/skills";
+import { PalettePicker } from "@/components/PalettePicker";
+
+const showPalettePicker = process.env.NEXT_PUBLIC_VERCEL_ENV === "preview" || process.env.SHOW_PALETTE_PICKER === "1";
 
 const title = "Uttam Singh | AI/ML Engineer";
 const description =
@@ -38,7 +41,7 @@ export const viewport: Viewport = {
   ],
 };
 
-const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}})()`;
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t;var q=new URLSearchParams(location.search).get('palette');if(q)localStorage.setItem('palette',q);var p=q||localStorage.getItem('palette');if(p&&/^(signal|ocean|ember|electric)$/.test(p))document.documentElement.dataset.palette=p}catch(e){document.documentElement.dataset.theme='dark'}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const { resume } = getAssets();
@@ -65,11 +68,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <a href="#main" className="skip">Skip to content</a>
+        <div aria-hidden className="scroll-progress" />
         <MotionRoot>
           <SiteHeader hasResume={Boolean(resume)} />
           <main id="main">{children}</main>
           <SiteFooter />
         </MotionRoot>
+        {showPalettePicker && <PalettePicker />}
         {process.env.VERCEL && (
           <>
             <Analytics />

@@ -11,7 +11,7 @@ export function ProjectRow({ project: p }: { project: Project }) {
     <article className="work-card group reveal" data-testid="project-row" data-slug={p.slug}>
       <div className="work-art relative aspect-[40/17] overflow-hidden">
         <ProjectArt cluster={p.cluster} seed={p.slug} />
-        <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-[#0b1f4b]">{p.cluster}</span>
+        <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-[var(--band)]">{p.cluster}</span>
       </div>
       <div className="flex flex-1 flex-col p-6 sm:p-7">
         <h3 className="serif text-[clamp(1.5rem,2.4vw,1.9rem)] font-extrabold leading-tight tracking-tight">

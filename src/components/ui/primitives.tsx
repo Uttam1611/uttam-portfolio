@@ -13,7 +13,7 @@ export function SectionHeader({ title, children, id }: { title: string; children
 export function PageIntro({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="band relative mb-12 overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute -right-20 -bottom-28 h-64 w-64 rounded-full border-[18px] border-[#ff4d8d] opacity-90" />
+      <div aria-hidden className="pointer-events-none absolute -right-20 -bottom-28 h-64 w-64 rounded-full border-[18px] border-[var(--art-a)] opacity-90" />
       <div className="wrap relative pt-16 pb-14 sm:pt-20">
         <h1 className="serif max-w-[18ch] font-extrabold tracking-[-0.03em] leading-[1.02] text-[clamp(2.4rem,5.5vw,4.2rem)]">{title}</h1>
         <p className="mt-5 max-w-[60ch] text-lg text-band-muted">{children}</p>

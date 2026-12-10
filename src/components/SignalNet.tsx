@@ -35,9 +35,9 @@ export function SignalNet() {
       <defs>
         <clipPath id="sig-clip"><rect x="0" y="0" width="610" height={H} /></clipPath>
         <linearGradient id="sig-fade" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="#7cc4ff" stopOpacity="0" />
-          <stop offset=".35" stopColor="#7cc4ff" stopOpacity="1" />
-          <stop offset="1" stopColor="#ff4d8d" stopOpacity="1" />
+          <stop offset="0" stopColor="var(--art-b)" stopOpacity="0" />
+          <stop offset=".35" stopColor="var(--art-b)" stopOpacity="1" />
+          <stop offset="1" stopColor="var(--art-a)" stopOpacity="1" />
         </linearGradient>
       </defs>
       {[45, 90, 135].map((y) => <line key={y} x1="0" x2="610" y1={y} y2={y} stroke="rgba(185,198,234,.12)" />)}
@@ -47,13 +47,13 @@ export function SignalNet() {
         </g>
       </g>
       {edges.map((e) => (
-        <line key={e.k} x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} className="sig-edge" stroke="rgba(124,196,255,.45)" strokeWidth="1.25" style={{ animationDelay: `${-(e.k % 7) * 0.2}s` }} />
+        <line key={e.k} x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} className="sig-edge" stroke="var(--art-b)" strokeOpacity=".5" strokeWidth="1.25" style={{ animationDelay: `${-(e.k % 7) * 0.2}s` }} />
       ))}
-      <circle cx="610" cy={H / 2} r="7" fill="#7cc4ff" />
+      <circle cx="610" cy={H / 2} r="7" fill="var(--art-b)" />
       {layers.map((l, li) =>
         l.ys.map((y, i) => (
           <circle key={`${li}-${i}`} cx={l.x} cy={y} r={li === layers.length - 1 ? 14 : 8} className="sig-node"
-            fill={li === layers.length - 1 ? "#ff4d8d" : "#12306e"} stroke={li === layers.length - 1 ? "#ffb3cd" : "#7cc4ff"} strokeWidth="2"
+            fill={li === layers.length - 1 ? "var(--art-a)" : "var(--art-node)"} stroke={li === layers.length - 1 ? "var(--band-ink)" : "var(--art-b)"} strokeWidth="2"
             style={{ animationDelay: `${(li * 0.35 + i * 0.15).toFixed(2)}s` }} />
         )),
       )}
