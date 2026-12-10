@@ -18,7 +18,7 @@ function rng(seedText: string) {
 }
 
 const W = 400, H = 170;
-const A = "#ff4d8d", B = "#7cc4ff", D = "rgba(185,198,234,.22)";
+const A = "var(--art-a)", B = "var(--art-b)", D = "color-mix(in srgb, var(--band-muted) 25%, transparent)";
 
 export function ProjectArt({ cluster, seed }: { cluster: string; seed: string }) {
   const r = rng(seed);

@@ -8,8 +8,8 @@ export function ContactCTA({ resume }: { resume: boolean }) {
   return (
     <section aria-labelledby="cta" className="wrap mt-8">
       <div className="band reveal relative overflow-hidden rounded-[28px] p-8 sm:p-14">
-        <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#ff4d8d] opacity-90" />
-        <div aria-hidden className="pointer-events-none absolute -right-8 top-24 h-40 w-40 rounded-full border-[14px] border-[#7cc4ff] opacity-80" />
+        <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[var(--art-a)] opacity-90" />
+        <div aria-hidden className="pointer-events-none absolute -right-8 top-24 h-40 w-40 rounded-full border-[14px] border-[var(--art-b)] opacity-80" />
         <div className="relative max-w-[40rem]">
           <h2 id="cta" className="h-section">Hiring for AI, ML or data science? Let&rsquo;s talk.</h2>
           <p className="mt-4 max-w-[52ch] text-band-muted">

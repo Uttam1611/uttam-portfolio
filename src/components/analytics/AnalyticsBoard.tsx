@@ -12,6 +12,7 @@ import { allRoleFits, dimensions, fitLabel, roles, skillEvidenceLabel, skillLabe
 import { asOf, STATUS_ORDER } from "@/lib/metrics";
 import type { JourneyKind, ProjectStatus, RoleId } from "@/content/types";
 import { ChartCard } from "./Charts";
+import { Award, CalendarRange, GraduationCap, Layers, Map as MapIcon, Target, Trophy } from "lucide-react";
 
 /* ---------- 1. Degree progress ---------- */
 function DegreeProgress() {
@@ -21,22 +22,33 @@ function DegreeProgress() {
   const now = useSyncExternalStore(() => () => {}, day, () => fallback);
   const p = degreeProgressAt(now);
   const deg = education[0]!;
+  const R = 70, C = 2 * Math.PI * R;
   return (
-    <ChartCard title="Degree progress" what="Calendar time through the four-year B.Tech programme. It does not measure credits or academic requirements completed.">
-      <div className="flex flex-wrap items-baseline gap-x-8 gap-y-2">
-        <p className="serif text-5xl" data-testid="degree-percent">{p.percent}%</p>
-        <p className="text-muted">{p.status === "complete" ? "Programme period complete" : p.status === "not-started" ? "Not started" : `${p.elapsedLabel} of ${DEGREE_TOTAL_LABEL.toLowerCase()} elapsed`}</p>
+    <ChartCard id="progress" className="h-full" icon={<GraduationCap size={20} />} title="Degree progress" what="Calendar time through the four-year B.Tech programme. It does not measure credits or academic requirements completed.">
+      <div className="grid items-center gap-6 sm:grid-cols-[auto_1fr] lg:grid-cols-1">
+        <div className="relative mx-auto h-44 w-44">
+          <svg viewBox="0 0 180 180" className="h-full w-full -rotate-90" aria-hidden>
+            <circle cx="90" cy="90" r={R} fill="none" stroke="var(--surface-2)" strokeWidth="16" />
+            <circle cx="90" cy="90" r={R} fill="none" stroke="var(--accent)" strokeWidth="16" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * (1 - p.fraction)} className="ring-draw" style={{ ["--ring-len" as string]: `${C}` }} />
+          </svg>
+          <div className="absolute inset-0 grid place-items-center text-center">
+            <div>
+              <p className="serif text-4xl font-extrabold tracking-tight" data-testid="degree-percent">{p.percent}%</p>
+              <p className="text-xs text-muted">of programme time</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p className="text-center font-medium sm:text-left lg:text-center">{p.status === "complete" ? "Programme period complete" : p.status === "not-started" ? "Not started" : `${p.elapsedLabel} of ${DEGREE_TOTAL_LABEL.toLowerCase()} elapsed`}</p>
+          <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
+            <div><dt className="text-muted">Programme length</dt><dd className="font-semibold">{DEGREE_TOTAL_LABEL}</dd></div>
+            <div><dt className="text-muted">Time elapsed</dt><dd className="font-semibold">{p.elapsedLabel}</dd></div>
+            <div><dt className="text-muted">Started</dt><dd className="font-semibold">{formatMonth(deg.startDate!)}</dd></div>
+            <div><dt className="text-muted">Graduation</dt><dd className="font-semibold">{formatMonth(deg.endDate!)}</dd></div>
+          </dl>
+        </div>
       </div>
-      <div className="mt-5 h-3 rounded-full bg-surface-2" role="progressbar" aria-label="Degree progress by calendar time" aria-valuemin={0} aria-valuemax={100} aria-valuenow={p.percent}>
-        <div className="h-full rounded-full bg-accent" style={{ width: `${p.fraction * 100}%` }} />
-      </div>
-      <dl className="mt-6 grid gap-x-8 gap-y-3 text-sm sm:grid-cols-4">
-        <div><dt className="text-muted">Time elapsed</dt><dd className="font-medium">{p.elapsedLabel}</dd></div>
-        <div><dt className="text-muted">Programme length</dt><dd className="font-medium">{DEGREE_TOTAL_LABEL}</dd></div>
-        <div><dt className="text-muted">Started</dt><dd className="font-medium">{formatMonth(deg.startDate!)}</dd></div>
-        <div><dt className="text-muted">Expected graduation</dt><dd className="font-medium">{formatMonth(deg.endDate!)}</dd></div>
-      </dl>
-      <p className="mt-4 text-xs text-muted">{live ? "Calculated from today's date in your browser." : `Showing the position as of ${formatMonth(asOf)}; updating to today's date.`}</p>
+      <p className="mt-5 text-xs text-muted">{live ? "Calculated from today's date in your browser." : `Showing the position as of ${formatMonth(asOf)}; updating to today's date.`}</p>
     </ChartCard>
   );
 }
@@ -48,7 +60,7 @@ const levelMark: Record<FitLevel, string> = { 0: "○○○", 1: "●○○", 2:
 function Meter({ level }: { level: FitLevel }) {
   return (
     <span className="flex gap-1" aria-hidden>
-      {[1, 2, 3].map((n) => <span key={n} className="h-2.5 w-10 rounded-full sm:w-14" style={{ background: n <= level ? "var(--accent)" : "var(--surface-2)", boxShadow: n <= level ? "none" : "inset 0 0 0 1px var(--line-strong)" }} />)}
+      {[1, 2, 3].map((n) => <span key={n} className="h-3 w-10 overflow-hidden rounded-full sm:w-14" style={{ background: "var(--surface-2)", boxShadow: n <= level ? "none" : "inset 0 0 0 1px var(--line-strong)" }}>{n <= level && <span className="bar-fill block h-full rounded-full bg-accent" style={{ animationDelay: `${n * 0.12}s` }} />}</span>)}
     </span>
   );
 }
@@ -59,6 +71,9 @@ function RoleFitView() {
   const cur = fits.find((f) => f.role === role)!;
   return (
     <ChartCard
+      id="roles"
+      className="h-full"
+      icon={<Target size={20} />}
       title="Role evidence profile"
       what="For each target role, how much verified evidence backs five dimensions. It is an evidence profile, not a suitability percentage. Pick a role to see the projects and experience behind each step."
       table={
@@ -72,7 +87,7 @@ function RoleFitView() {
       <div role="radiogroup" aria-label="Choose a role" className="flex flex-wrap gap-2">
         {roles.map((r) => <button key={r.id} type="button" role="radio" aria-checked={role === r.id} className="pill" onClick={() => setRole(r.id)}>{r.name}</button>)}
       </div>
-      <ul className="mt-6 divide-y divide-line" data-testid="role-dims">
+      <ul key={role} className="mt-6 divide-y divide-line" data-testid="role-dims">
         {cur.dimensions.map((d) => {
           const meta = dimensions.find((x) => x.id === d.id)!;
           return (
@@ -125,6 +140,8 @@ function AchievementTimeline() {
   const months = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
   return (
     <ChartCard
+      id="timeline"
+      icon={<CalendarRange size={20} />}
       title="Learning and achievement timeline"
       what="Dated milestones by year: certificates, internships, hackathons and projects. Choose a year, then a marker for details. Project markers use the month of the first or latest repository commit, as labelled."
       table={<ul className="space-y-1">{journey.map((e) => <li key={e.id}>{e.dateLabel}: {e.title} ({kindStyle[e.kind].label})</li>)}</ul>}
@@ -135,16 +152,17 @@ function AchievementTimeline() {
         ))}
       </div>
       {year !== "undated" && (
-        <div className="relative mt-8 h-24">
-          <div className="absolute inset-x-0 top-12 h-px bg-line-strong" />
+        <div key={year} className="relative mt-14 h-24">
+          <div className="absolute inset-x-0 top-[46px] h-1.5 rounded-full bg-surface-2" />
+          <div className="absolute top-[46px] h-1.5 rounded-full bg-accent opacity-80" style={{ left: 0, width: `${(year === asOf.slice(0, 4) ? (Number(asOf.slice(5, 7)) / 12) : year < asOf.slice(0, 4) ? 1 : 0) * 100}%` }} />
           {months.map((m, i) => <span key={i} className="absolute top-14 -translate-x-1/2 text-xs text-muted" style={{ left: `${((i + 0.5) / 12) * 100}%` }}>{m}</span>)}
           {inYear.map((e, idx) => {
             const mi = Number(e.date!.slice(5, 7)) - 1;
             const stack = inYear.slice(0, idx).filter((o) => o.date!.slice(5, 7) === e.date!.slice(5, 7)).length;
             return (
               <button key={e.id} type="button" aria-label={`${e.dateLabel}: ${e.title}`} aria-pressed={active?.id === e.id} onClick={() => setSel(e.id)}
-                className="absolute grid h-11 w-11 -translate-x-1/2 place-items-center rounded-full hover:bg-surface-2 aria-pressed:bg-surface-2"
-                style={{ left: `${((mi + 0.5) / 12) * 100}%`, top: 30 - stack * 30 - 5 }}>
+                className="pop-in absolute grid h-11 w-11 -translate-x-1/2 place-items-center rounded-full bg-surface ring-1 ring-line transition-transform hover:scale-110 aria-pressed:scale-125 aria-pressed:ring-2 aria-pressed:ring-accent"
+                style={{ left: `${((mi + 0.5) / 12) * 100}%`, top: 27 - stack * 46, animationDelay: `${idx * 0.06}s` }}>
                 <Marker kind={e.kind} />
               </button>
             );
@@ -152,9 +170,9 @@ function AchievementTimeline() {
         </div>
       )}
       {active ? (
-        <div className="mt-4 border-t border-line pt-4" aria-live="polite" data-testid="timeline-detail">
+        <div className="mt-4 rounded-2xl bg-accent-soft p-5" aria-live="polite" data-testid="timeline-detail">
           <p className="text-sm text-muted">{active.dateLabel} · {kindStyle[active.kind].label}</p>
-          <p className="serif mt-1 text-xl">{active.title}</p>
+          <p className="serif mt-1 text-xl font-bold">{active.title}</p>
           <p className="mt-2 max-w-[62ch] text-muted">{active.summary}</p>
         </div>
       ) : null}
@@ -181,6 +199,8 @@ function SkillMap() {
   for (let i = lo; i <= hi; i++) { const y = Math.floor(i / 12), m = i % 12; if (m % 3 === 0) ticks.push({ i, label: `${["Jan", "Apr", "Jul", "Oct"][m / 3]} ${String(y).slice(2)}` }); }
   return (
     <ChartCard
+      id="skills"
+      icon={<MapIcon size={20} />}
       title="Skill development map"
       what="When each technical area first shows up in dated evidence, and what kind of evidence it is. Areas with no dated evidence are not shown. There are no proficiency levels."
       table={<table className="w-full min-w-[30rem] text-left"><caption className="sr-only">Dated evidence per technical area</caption><thead><tr><th className="py-2 pr-3">Area</th><th className="py-2 pr-3">Date</th><th className="py-2 pr-3">Evidence</th><th className="py-2">Type</th></tr></thead><tbody>{skillAreas.flatMap((a) => a.evidence.map((e) => <tr key={a.id + e.label} className="border-t border-line"><th scope="row" className="py-2 pr-3 font-medium">{a.name}</th><td className="py-2 pr-3">{formatMonth(e.date)}</td><td className="py-2 pr-3">{e.label}</td><td className="py-2">{evidenceKindLabel[e.kind]}</td></tr>))}</tbody></table>}
@@ -189,13 +209,13 @@ function SkillMap() {
         <div className="relative ml-40 h-6">{ticks.map((t) => <span key={t.i} className="absolute -translate-x-1/2 text-xs text-muted" style={{ left: `${((t.i - lo) / span) * 100}%` }}>{t.label}</span>)}</div>
         <ul>
           {skillAreas.map((a) => (
-            <li key={a.id} className="flex items-center border-t border-line">
+            <li key={a.id} className="flex items-center rounded-lg border-t border-line transition-colors hover:bg-surface-2/60">
               <span className="w-40 shrink-0 py-3 pr-3 text-sm">{a.name}</span>
               <div className="relative h-11 flex-1">
                 <div className="absolute inset-x-0 top-1/2 h-px bg-line" />
                 {a.evidence.map((e) => (
                   <button key={e.label} type="button" aria-label={`${a.name}, ${formatMonth(e.date)}: ${e.label} (${evidenceKindLabel[e.kind]})`} onClick={() => setPick({ area: a.name, label: e.label, date: formatMonth(e.date), kind: e.kind, basis: e.basis })}
-                    className="absolute top-1/2 grid h-11 w-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full hover:bg-surface-2" style={{ left: `${((monthIndex(e.date) - lo) / span) * 100}%` }}>
+                    className="absolute top-1/2 grid h-11 w-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full transition-transform hover:scale-125 hover:bg-surface-2" style={{ left: `${((monthIndex(e.date) - lo) / span) * 100}%` }}>
                     <Marker kind={evShape[e.kind]} />
                   </button>
                 ))}
@@ -204,7 +224,7 @@ function SkillMap() {
           ))}
         </ul>
       </div></div>
-      <p className="mt-4 min-h-12 text-sm" aria-live="polite" data-testid="skillmap-detail">{pick ? <><span className="font-medium">{pick.area}, {pick.date}.</span> {pick.label}. <span className="text-muted">{evidenceKindLabel[pick.kind]}; dated from {pick.basis}.</span></> : <span className="text-muted">Select a marker for details.</span>}</p>
+      <p className="mt-4 min-h-12 rounded-xl bg-surface-2 px-4 py-3 text-sm" aria-live="polite" data-testid="skillmap-detail">{pick ? <><span className="font-medium">{pick.area}, {pick.date}.</span> {pick.label}. <span className="text-muted">{evidenceKindLabel[pick.kind]}; dated from {pick.basis}.</span></> : <span className="text-muted">Select a marker for details.</span>}</p>
       <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted" aria-label="Legend">
         {(Object.keys(evidenceKindLabel) as EvidenceKind[]).filter((k) => k !== "learning").map((k) => <li key={k} className="inline-flex items-center gap-2"><Marker kind={evShape[k]} size={14} />{evidenceKindLabel[k]}</li>)}
       </ul>
@@ -217,7 +237,7 @@ function Composition() {
   const domains = [...new Set(projects.map((p) => p.primaryDomain))];
   const rows = domains.map((d) => ({ d, counts: STATUS_ORDER_ALL.map((s) => projects.filter((p) => p.primaryDomain === d && p.status === s).length) })).sort((a, b) => b.counts.reduce((x, y) => x + y, 0) - a.counts.reduce((x, y) => x + y, 0));
   return (
-    <ChartCard title="Portfolio composition" what="Case-study projects by primary domain and maturity. Small repositories are grouped on the Work page and are not counted here.">
+    <ChartCard id="composition" icon={<Layers size={20} />} title="Portfolio composition" what="Case-study projects by primary domain and maturity. Small repositories are grouped on the Work page and are not counted here.">
       <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Projects by domain and maturity table">
         <table className="w-full min-w-[34rem] text-left text-sm" data-testid="composition-table">
           <caption className="sr-only">Projects by primary domain and status</caption>
@@ -242,15 +262,15 @@ const STATUS_ORDER_ALL: ProjectStatus[] = [...STATUS_ORDER, "Discontinued"];
 function Strengths() {
   const fits = useMemo(() => allRoleFits(), []);
   return (
-    <ChartCard title="Strengths by role" what="Where the verified record is strongest for each target role.">
-      <ul className="grid gap-6 md:grid-cols-2">
+    <ChartCard id="strengths" icon={<Trophy size={20} />} title="Strengths by role" what="Where the verified record is strongest for each target role.">
+      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         {fits.map((f) => {
           const strong = f.dimensions.filter((d) => d.level >= 2).map((d) => ({ name: dimensions.find((x) => x.id === d.id)!.name, level: d.level }));
           return (
-            <li key={f.role} className="rounded-xl bg-surface-2 p-5" data-testid="readiness-role">
-              <h4 className="serif text-lg">{f.name}</h4>
+            <li key={f.role} className="rounded-2xl border border-line bg-surface-2/60 p-5 transition-transform hover:-translate-y-1" data-testid="readiness-role">
+              <h4 className="serif text-lg font-bold leading-tight">{f.name}</h4>
               {strong.length > 0 ? (
-                <ul className="mt-3 flex flex-wrap gap-2">{strong.map((x) => <li key={x.name} className="chip">{x.name} · {fitLabel[x.level as FitLevel]}</li>)}</ul>
+                <ul className="mt-3 space-y-2 text-sm">{strong.map((x) => <li key={x.name} className="flex items-center gap-2"><span aria-hidden className={`h-2.5 w-2.5 shrink-0 rounded-full ${x.level >= 3 ? "bg-accent" : "bg-[var(--blue)]"}`} /><span>{x.name}</span><span className="ml-auto text-xs text-muted">{fitLabel[x.level as FitLevel]}</span></li>)}</ul>
               ) : <p className="mt-2 text-sm text-muted">Growing through current projects and learning.</p>}
             </li>
           );
@@ -269,7 +289,7 @@ function EvidenceMix() {
   });
   const max = Math.max(...rows.map((r) => r.total));
   return (
-    <ChartCard title="Where the skill evidence comes from" what="Each skill, by the strongest kind of evidence behind it. A long dark segment means the skill is backed by project work; a long light one means it is mostly coursework or listed on the resume.">
+    <ChartCard id="evidence" icon={<Award size={20} />} title="Where the skill evidence comes from" what="Each skill, by the strongest kind of evidence behind it. A long dark segment means the skill is backed by project work; a long light one means it is mostly coursework or listed on the resume.">
       <ul className="space-y-3" data-testid="evidence-mix">
         {rows.map((r) => (
           <li key={r.c} className="grid items-center gap-1 sm:grid-cols-[14rem_1fr] sm:gap-4">
@@ -289,13 +309,13 @@ function EvidenceMix() {
 
 export function AnalyticsBoard() {
   return (
-    <div className="space-y-8 pb-10">
+    <div className="grid gap-6 pb-10 lg:grid-cols-3 [&>*]:min-w-0">
       <DegreeProgress />
-      <RoleFitView />
-      <AchievementTimeline />
-      <SkillMap />
-      <div className="grid gap-8 lg:grid-cols-2 [&>*]:min-w-0"><Composition /><EvidenceMix /></div>
-      <Strengths />
+      <div className="lg:col-span-2"><RoleFitView /></div>
+      <div className="lg:col-span-3"><Strengths /></div>
+      <div className="lg:col-span-3"><AchievementTimeline /></div>
+      <div className="lg:col-span-3"><SkillMap /></div>
+      <div className="grid gap-6 lg:col-span-3 xl:grid-cols-[1.15fr_1fr] [&>*]:min-w-0"><Composition /><EvidenceMix /></div>
     </div>
   );
 }

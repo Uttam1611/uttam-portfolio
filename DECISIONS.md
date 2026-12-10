@@ -36,3 +36,9 @@ Oxford-blue bands (`.band`, dark in both themes), white or deep-navy ground, mag
 
 ## 23. SEO, analytics and security headers (2026-12-10)
 Fallback site URL corrected to the live deployment, titles and JSON-LD target "Uttam Singh, AI/ML Engineer". Google verification comes from `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`. Vercel Web Analytics and Speed Insights (`@vercel/analytics`, `@vercel/speed-insights`, free on Hobby) load only on Vercel builds. Production adds a Content-Security-Policy and HSTS; `'unsafe-inline'` scripts are kept because nonces would force dynamic rendering of a static site.
+
+## 24. Colour versions for review (2026-12-10)
+Four palettes share one token system: Signal (default), Ocean, Ember and Electric, the last three from Coolors trending palettes. `data-palette` on `<html>` switches them; `?palette=` or the preview-only picker sets it. Every palette passes axe colour contrast in both themes. Once the owner chooses, the winner becomes the default and the others and the picker are removed.
+
+## 25. Analytics dashboard layout and motion (2026-12-10)
+KPI tiles in the header, sticky jump navigation, bento grid with a degree ring, animated meters and timeline markers. Global: reading-progress bar (scroll timeline) and a per-route entrance in `app/template.tsx`. All motion is CSS and off under reduced motion.

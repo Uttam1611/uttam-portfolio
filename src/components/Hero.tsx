@@ -47,7 +47,7 @@ export function Hero({ resume }: { resume: boolean }) {
             <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-band-2 ring-1 ring-white/15" style={{ background: "var(--band-2)" }}>
               <Image src={portrait.file} alt={portrait.alt} fill priority sizes="(min-width: 1024px) 368px, 320px" className="object-cover object-[50%_20%]" />
             </div>
-            <p className="absolute -left-3 bottom-6 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#0b1f4b] shadow-lg sm:-left-6">
+            <p className="absolute -left-3 bottom-6 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[var(--band)] shadow-lg sm:-left-6">
               <span aria-hidden className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-[#16a34a] align-middle" />
               Open to AI/ML roles
             </p>
