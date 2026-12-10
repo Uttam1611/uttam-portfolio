@@ -1,103 +1,87 @@
 @import "tailwindcss";
 
 /* VOICE  work: a hiring manager skimming an engineer's lab notebook
-   IDEA   a signal-lab poster: raw signal in, model in the middle, insight out
+   IDEA   a signal-lab poster: raw signal in, model in the middle, insight out (Ember palette, Coolors 003049 d62828 f77f00 fcbf49 eae2b7)
    PICTURE the hero band, a live signal flowing through a small network
-   COLOUR  oxford-blue fields, white panels, magenta for what matters, sky blue support
+   COLOUR  deep navy fields, cream ground, red for what matters, saffron and amber support
    TYPE    Red Hat Display (headings) + Red Hat Text (body)
    LAYOUT  full-bleed blue hero, name and role left, portrait right; stacked on phones */
 
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #060d22;
-  --surface: #0c1834;
-  --surface-2: #132247;
-  --line: #1f2f5a;
-  --line-strong: #34477a;
+  --bg: #04141d;
+  --surface: #08202d;
+  --surface-2: #0e2c3d;
+  --line: #1a3d51;
+  --line-strong: #2d5670;
   --text: #f3f5fc;
-  --muted: #a9b4d4;
-  --accent: #ff4d8d;
-  --accent-strong: #ff7aab;
-  --accent-ink: #22000f;
-  --accent-soft: rgba(255, 77, 141, 0.13);
-  --blue: #7cc4ff;
+  --muted: #b3c3cc;
+  --accent: #ff5a52;
+  --accent-strong: #ff837c;
+  --accent-ink: #250000;
+  --accent-soft: rgba(255, 90, 82, 0.13);
+  --blue: #fcbf49;
   --ochre: #ffc35c;
-  --focus: #7cc4ff;
-  --band: #0b1f4b;
-  --band-2: #12306e;
+  --focus: #fcbf49;
+  --band: #003049;
+  --band-2: #0b4263;
   --band-ink: #f3f5fc;
-  --band-muted: #b9c6ea;
-  --band-accent: #ff4d8d;
-  --band-accent-strong: #ff7aab;
-  --band-accent-ink: #22000f;
-  --art-a: #ff4d8d;
-  --art-b: #7cc4ff;
-  --art-node: #12306e;
-  --ev-demonstrated: #ff7aab;
-  --ev-working: #7cc4ff;
-  --ev-learning: #4a7fd6;
-  --ev-research: #34477a;
-  --ev-ink-1: #22000f;
-  --ev-ink-2: #04162e;
-  --ev-ink-3: #f3f5fc;
+  --band-muted: #c3d3de;
+  --band-accent: #fcbf49;
+  --band-accent-strong: #ffd27a;
+  --band-accent-ink: #2a1c00;
+  --art-a: #fcbf49;
+  --art-b: #f77f00;
+  --art-node: #0b4263;
+  --ev-demonstrated: #ff5a52;
+  --ev-working: #fcbf49;
+  --ev-learning: #f77f00;
+  --ev-research: #2d5670;
+  --ev-ink-1: #250000;
+  --ev-ink-2: #2a1c00;
+  --ev-ink-3: #1a0c00;
   --ev-ink-4: #f3f5fc;
   --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 40px -28px rgba(0, 0, 0, 0.9);
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #ffffff;
+  --bg: #fbf8ee;
   --surface: #ffffff;
-  --surface-2: #eef1fa;
-  --line: #dde2f0;
-  --line-strong: #b4bdd8;
-  --text: #0a1433;
-  --muted: #4a5578;
-  --accent: #c8104f;
-  --accent-strong: #a30b40;
+  --surface-2: #f2ecd7;
+  --line: #e6dfc6;
+  --line-strong: #c9bf9c;
+  --text: #0d1f2b;
+  --muted: #4f5a60;
+  --accent: #d62828;
+  --accent-strong: #ad1d1d;
   --accent-ink: #ffffff;
-  --accent-soft: rgba(200, 16, 79, 0.08);
-  --blue: #1f4fd6;
+  --accent-soft: rgba(214, 40, 40, 0.08);
+  --blue: #b5560a;
   --ochre: #a14d00;
-  --focus: #1f4fd6;
-  --band: #0b1f4b;
-  --band-2: #12306e;
+  --focus: #003049;
+  --band: #003049;
+  --band-2: #0b4263;
   --band-ink: #f3f5fc;
-  --band-muted: #b9c6ea;
-  --band-accent: #ff4d8d;
-  --band-accent-strong: #ff7aab;
-  --band-accent-ink: #22000f;
-  --art-a: #ff4d8d;
-  --art-b: #7cc4ff;
-  --art-node: #12306e;
-  --ev-demonstrated: #c8104f;
-  --ev-working: #1f4fd6;
-  --ev-learning: #7f9ce8;
-  --ev-research: #c9d4f2;
+  --band-muted: #c3d3de;
+  --band-accent: #fcbf49;
+  --band-accent-strong: #ffd27a;
+  --band-accent-ink: #2a1c00;
+  --art-a: #fcbf49;
+  --art-b: #f77f00;
+  --art-node: #0b4263;
+  --ev-demonstrated: #d62828;
+  --ev-working: #b5560a;
+  --ev-learning: #fcbf49;
+  --ev-research: #eae2b7;
   --ev-ink-1: #ffffff;
   --ev-ink-2: #ffffff;
-  --ev-ink-3: #0a1433;
-  --ev-ink-4: #0a1433;
+  --ev-ink-3: #2a1c00;
+  --ev-ink-4: #2a1c00;
   --shadow: 0 1px 2px rgba(10, 20, 51, 0.06), 0 16px 32px -24px rgba(10, 20, 51, 0.35);
 }
 
-
-/* ---------- Colour versions (Coolors palettes). Default above is "signal". ---------- */
-/* Ocean: 8ecae6 219ebc 023047 ffb703 fb8500 */
-:root[data-palette="ocean"] { --band: #023047; --band-2: #0a4462; --band-muted: #b9dcea; --band-accent: #fb8500; --band-accent-strong: #ffb703; --band-accent-ink: #1f0f00; --art-a: #fb8500; --art-b: #8ecae6; --art-node: #0a4462; }
-:root[data-palette="ocean"][data-theme="light"] { --accent: #b35600; --accent-strong: #8f4500; --accent-ink: #ffffff; --accent-soft: rgba(251, 133, 0, 0.1); --blue: #1a7f9c; --focus: #1a7f9c; --surface-2: #eaf4f8; --line: #d6e7ee; --ev-demonstrated: #b35600; --ev-working: #1a7f9c; --ev-learning: #8ecae6; --ev-research: #d3eaf3; --ev-ink-3: #023047; --ev-ink-4: #023047; }
-:root[data-palette="ocean"][data-theme="dark"] { --bg: #021a26; --surface: #052434; --surface-2: #0a3247; --line: #134761; --line-strong: #23607e; --muted: #a8cbd9; --accent: #fb8500; --accent-strong: #ffb703; --accent-ink: #1f0f00; --accent-soft: rgba(251, 133, 0, 0.14); --blue: #8ecae6; --focus: #8ecae6; --ev-demonstrated: #ffb703; --ev-working: #8ecae6; --ev-learning: #219ebc; --ev-research: #23607e; --ev-ink-1: #1f0f00; --ev-ink-2: #022030; }
-
-/* Ember: 003049 d62828 f77f00 fcbf49 eae2b7 */
-:root[data-palette="ember"] { --band: #003049; --band-2: #0b4263; --band-muted: #c3d3de; --band-accent: #fcbf49; --band-accent-strong: #ffd27a; --band-accent-ink: #2a1c00; --art-a: #fcbf49; --art-b: #f77f00; --art-node: #0b4263; }
-:root[data-palette="ember"][data-theme="light"] { --bg: #fbf8ee; --surface: #ffffff; --surface-2: #f2ecd7; --line: #e6dfc6; --line-strong: #c9bf9c; --text: #0d1f2b; --muted: #4f5a60; --accent: #d62828; --accent-strong: #ad1d1d; --accent-ink: #ffffff; --accent-soft: rgba(214, 40, 40, 0.08); --blue: #b5560a; --focus: #003049; --ev-demonstrated: #d62828; --ev-working: #b5560a; --ev-learning: #fcbf49; --ev-research: #eae2b7; --ev-ink-3: #2a1c00; --ev-ink-4: #2a1c00; }
-:root[data-palette="ember"][data-theme="dark"] { --bg: #04141d; --surface: #08202d; --surface-2: #0e2c3d; --line: #1a3d51; --line-strong: #2d5670; --muted: #b3c3cc; --accent: #ff5a52; --accent-strong: #ff837c; --accent-ink: #250000; --accent-soft: rgba(255, 90, 82, 0.13); --blue: #fcbf49; --focus: #fcbf49; --ev-demonstrated: #ff5a52; --ev-working: #fcbf49; --ev-learning: #f77f00; --ev-research: #2d5670; --ev-ink-1: #250000; --ev-ink-2: #2a1c00; --ev-ink-3: #1a0c00; }
-
-/* Electric: ffbe0b fb5607 ff006e 8338ec 3a86ff */
-:root[data-palette="electric"] { --band: #1a0b3d; --band-2: #2a1463; --band-muted: #c9bdf0; --band-accent: #ff2e88; --band-accent-strong: #ff6aa8; --band-accent-ink: #1a0010; --art-a: #ff006e; --art-b: #3a86ff; --art-node: #2a1463; }
-:root[data-palette="electric"][data-theme="light"] { --accent: #d1005a; --accent-strong: #a80048; --accent-ink: #ffffff; --accent-soft: rgba(255, 0, 110, 0.08); --blue: #2f6fe0; --focus: #8338ec; --surface-2: #f1edfb; --line: #e2dcf3; --ochre: #a14d00; --ev-demonstrated: #d1005a; --ev-working: #8338ec; --ev-learning: #3a86ff; --ev-research: #d6e4ff; --ev-ink-3: #ffffff; --ev-ink-4: #1a0b3d; }
-:root[data-palette="electric"][data-theme="dark"] { --bg: #0d0620; --surface: #160b33; --surface-2: #211147; --line: #2f1d5e; --line-strong: #4a3383; --muted: #bdb2e0; --accent: #ff2e88; --accent-strong: #ff6aa8; --accent-ink: #1a0010; --accent-soft: rgba(255, 46, 136, 0.14); --blue: #3a86ff; --focus: #ffbe0b; --ochre: #ffbe0b; --ev-demonstrated: #ff2e88; --ev-working: #ffbe0b; --ev-learning: #3a86ff; --ev-research: #4a3383; --ev-ink-1: #1a0010; --ev-ink-2: #1f1500; --ev-ink-3: #ffffff; }
 
 @theme inline {
   --color-bg: var(--bg);
