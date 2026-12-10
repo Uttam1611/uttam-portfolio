@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { Github, Linkedin } from "@/components/ui/BrandIcons";
 import { site } from "@/content/site";
 import { getAssets } from "@/lib/assets";
@@ -24,36 +24,42 @@ export default function ContactPage() {
       <PageIntro title="Contact">
         The quickest way to reach me is by email or LinkedIn. I am looking for AI/ML engineering, machine learning engineering and data science roles from mid 2027.
       </PageIntro>
-      <div className="wrap grid gap-12 lg:grid-cols-[1.2fr_1fr]">
-        <ul className="min-w-0 divide-y divide-line border-y border-line">
-          {items.map((i) => {
+      <div className="wrap">
+        <ul className="grid gap-5 md:grid-cols-3">
+          {items.map((i, n) => {
             const Icon = icons[i.key];
+            const detail = i.key === "email" ? site.links.email : i.href?.replace(/^https?:\/\/(www\.)?/, "");
+            const blurb = { email: "Best for roles and interviews.", linkedin: "Experience, recommendations and updates.", github: "Code for the projects on this site." }[i.key];
             return (
-              <li key={i.key}>
+              <li key={i.key} className="reveal min-w-0">
                 {i.href ? (
-                  <a href={i.href} {...(i.key === "email" ? {} : { target: "_blank", rel: "noopener noreferrer" })} className="group flex min-h-16 items-center gap-4 py-4 hover:text-accent">
-                    <Icon size={20} aria-hidden className="text-muted group-hover:text-accent" />
-                    <span className="shrink-0 text-lg font-medium">{i.label}</span>
-                    <span className="ml-auto min-w-0 truncate text-sm text-muted">{i.key === "email" ? site.links.email : i.href.replace(/^https?:\/\//, "")}</span>
+                  <a href={i.href} {...(i.key === "email" ? {} : { target: "_blank", rel: "noopener noreferrer" })} className={`work-card group h-full p-7 ${n === 0 ? "band" : ""}`}>
+                    <span aria-hidden className="grid h-14 w-14 place-items-center rounded-2xl bg-accent text-accent-ink transition-transform group-hover:-rotate-6 group-hover:scale-110"><Icon size={26} /></span>
+                    <span className="serif mt-6 block text-2xl font-extrabold">{i.label}</span>
+                    <span className="mt-1 block truncate text-sm text-muted">{detail}</span>
+                    <span className="mt-4 block text-[0.95rem] text-muted">{blurb}</span>
+                    <span className="mt-6 inline-flex items-center gap-1 font-semibold text-accent">{i.key === "email" ? "Write an email" : `Open ${i.label}`} <ArrowUpRight size={18} aria-hidden className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></span>
                   </a>
                 ) : (
-                  <div className="flex min-h-16 items-center gap-4 py-4 text-muted">
-                    <Icon size={20} aria-hidden />
-                    <span className="text-lg">{i.label}</span>
-                    <span className="ml-auto text-sm">Not published yet</span>
+                  <div className="work-card h-full p-7 text-muted">
+                    <Icon size={24} aria-hidden />
+                    <span className="mt-4 block text-xl">{i.label}</span>
+                    <span className="mt-1 block text-sm">Not published yet</span>
                   </div>
                 )}
               </li>
             );
           })}
         </ul>
-        <div>
-          <p className="flex items-center gap-2 text-muted"><MapPin size={16} aria-hidden /> {site.location}</p>
-          <p className="prose-body mt-4 text-muted">
-            There is no contact form on purpose. This site does not collect visitor data, so messages go straight to my inbox.
-          </p>
-          {!any && <p className="mt-4 text-sm text-muted">Contact links will appear here once they are published.</p>}
-          <div className="mt-8"><ResumeButton available={Boolean(resume)} variant="primary" /></div>
+        <div className="reveal mt-8 grid gap-6 rounded-[24px] border border-line bg-surface-2/60 p-7 sm:p-9 md:grid-cols-[1fr_auto] md:items-center">
+          <div>
+            <p className="flex items-center gap-2 font-semibold"><MapPin size={18} aria-hidden className="text-accent" /> {site.location}</p>
+            <p className="prose-body mt-3 text-muted">
+              There is no contact form on purpose: this site does not collect visitor data, so messages go straight to my inbox.
+            </p>
+            {!any && <p className="mt-4 text-sm text-muted">Contact links will appear here once they are published.</p>}
+          </div>
+          <ResumeButton available={Boolean(resume)} variant="primary" />
         </div>
       </div>
     </>

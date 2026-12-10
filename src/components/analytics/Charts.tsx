@@ -1,11 +1,16 @@
 "use client";
 import type { ReactNode } from "react";
 
-export function ChartCard({ title, what, children, table }: { title: string; what: string; children: ReactNode; table?: ReactNode }) {
+export function ChartCard({ title, what, children, table, icon, id, className = "" }: { title: string; what: string; children: ReactNode; table?: ReactNode; icon?: ReactNode; id?: string; className?: string }) {
   return (
-    <section className="panel p-6 sm:p-7" aria-label={title}>
-      <h3 className="h-card">{title}</h3>
-      <p className="mt-1.5 max-w-[60ch] text-sm text-muted">{what}</p>
+    <section id={id} className={`dash-card reveal scroll-mt-36 p-6 sm:p-7 ${className}`} aria-label={title}>
+      <div className="flex items-start gap-4">
+        {icon && <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent">{icon}</span>}
+        <div className="min-w-0">
+          <h3 className="h-card">{title}</h3>
+          <p className="mt-1 max-w-[60ch] text-sm text-muted">{what}</p>
+        </div>
+      </div>
       <div className="mt-6">{children}</div>
       {table && (
         <details className="mt-6 text-sm">

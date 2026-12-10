@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 
 export function SectionHeader({ title, children, id }: { title: string; children?: React.ReactNode; id?: string }) {
   return (
-    <div className="mb-10 max-w-2xl">
+    <div className="reveal mb-10 max-w-2xl">
       <h2 id={id} className="h-section">{title}</h2>
       {children && <p className="mt-3 text-muted">{children}</p>}
     </div>
@@ -12,9 +12,12 @@ export function SectionHeader({ title, children, id }: { title: string; children
 
 export function PageIntro({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="wrap pt-16 pb-12 sm:pt-24">
-      <h1 className="serif font-normal tracking-[-0.02em] leading-[1.05] text-[clamp(2.4rem,5.5vw,3.9rem)]">{title}</h1>
-      <p className="mt-5 max-w-[60ch] text-lg text-muted">{children}</p>
+    <div className="band relative mb-12 overflow-hidden">
+      <div aria-hidden className="pointer-events-none absolute -right-20 -bottom-28 h-64 w-64 rounded-full border-[18px] border-[var(--art-a)] opacity-90" />
+      <div className="wrap relative pt-16 pb-14 sm:pt-20">
+        <h1 className="serif max-w-[18ch] font-extrabold tracking-[-0.03em] leading-[1.02] text-[clamp(2.4rem,5.5vw,4.2rem)]">{title}</h1>
+        <p className="mt-5 max-w-[60ch] text-lg text-band-muted">{children}</p>
+      </div>
     </div>
   );
 }

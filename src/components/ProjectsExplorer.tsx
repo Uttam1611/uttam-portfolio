@@ -119,7 +119,7 @@ export function ProjectsExplorer({ projects, collections }: { projects: Project[
           <button type="button" className="btn btn-ghost mt-5" onClick={reset}>Reset filters</button>
         </div>
       ) : (
-        <div>{shown.map((p) => <div key={p.id} className="border-b border-line last:border-b-0"><ProjectRow project={p} /></div>)}</div>
+        <div className="grid gap-6 md:grid-cols-2">{shown.map((p) => <ProjectRow key={p.id} project={p} />)}</div>
       )}
 
       {shownCollections.length > 0 && (

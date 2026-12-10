@@ -179,7 +179,7 @@ test("theme applies on every page", async ({ page }) => {
     await page.goto(route);
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    expect(bg).toBe("rgb(244, 247, 251)");
+    expect(bg).toBe("rgb(251, 248, 238)");
   }
 });
 
