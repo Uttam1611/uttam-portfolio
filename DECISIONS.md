@@ -42,3 +42,6 @@ Four palettes share one token system: Signal (default), Ocean, Ember and Electri
 
 ## 25. Analytics dashboard layout and motion (2026-12-10)
 KPI tiles in the header, sticky jump navigation, bento grid with a degree ring, animated meters and timeline markers. Global: reading-progress bar (scroll timeline) and a per-route entrance in `app/template.tsx`. All motion is CSS and off under reduced motion.
+
+## 26. Ember chosen (2026-12-10)
+The owner picked Ember (Coolors 003049 d62828 f77f00 fcbf49 eae2b7). Its tokens are now the defaults; the other palettes, the preview picker and `?palette=` were removed.
