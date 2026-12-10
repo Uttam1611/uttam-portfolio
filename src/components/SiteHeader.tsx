@@ -34,7 +34,10 @@ export function SiteHeader({ hasResume }: { hasResume: boolean }) {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/92 backdrop-blur-sm">
       <div className="wrap flex h-16 items-center justify-between gap-3">
-        <Link href="/" className="serif text-[1.35rem] tracking-tight" aria-label="Uttam Singh, home">Uttam Singh</Link>
+        <Link href="/" className="group flex items-center gap-2.5" aria-label="Uttam Singh, home">
+          <span aria-hidden className="grid h-9 w-9 place-items-center rounded-xl bg-accent font-[family-name:var(--font-serif)] text-[0.95rem] font-extrabold text-accent-ink transition-transform group-hover:-rotate-6">US</span>
+          <span className="serif text-[1.2rem] font-extrabold tracking-tight">Uttam Singh</span>
+        </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
           {nav.map((n) => (
@@ -42,10 +45,10 @@ export function SiteHeader({ hasResume }: { hasResume: boolean }) {
               key={n.href}
               href={n.href}
               aria-current={isActive(n.href) ? "page" : undefined}
-              className={`relative rounded-md px-3 py-2 text-[0.95rem] transition-colors ${isActive(n.href) ? "text-ink" : "text-muted hover:text-ink"}`}
+              className={`relative rounded-full px-3.5 py-2 text-[0.95rem] font-medium transition-colors hover:bg-surface-2 ${isActive(n.href) ? "text-ink" : "text-muted hover:text-ink"}`}
             >
               {n.label}
-              {isActive(n.href) && <span aria-hidden className="absolute inset-x-3 -bottom-[13px] h-px bg-accent" />}
+              {isActive(n.href) && <span aria-hidden className="absolute inset-x-3 -bottom-[13px] h-[3px] rounded-full bg-accent" />}
             </Link>
           ))}
         </nav>

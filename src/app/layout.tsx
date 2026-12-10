@@ -1,29 +1,40 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/fraunces/opsz.css";
-import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/red-hat-display";
+import "@fontsource-variable/red-hat-text";
 import "./globals.css";
 import { site } from "@/content/site";
 import { getAssets } from "@/lib/assets";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MotionRoot } from "@/components/MotionRoot";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { skills } from "@/content/skills";
 
+const title = "Uttam Singh | AI/ML Engineer";
 const description =
-  "Portfolio of Uttam Singh, a Computer Science and Engineering student specialising in Data Science. Machine learning, computer vision and applied AI projects, with an evidence-based analytics view.";
+  "Uttam Singh is an AI/ML engineer from Gurugram, India, and a B.Tech CSE (Data Science) student. Machine learning, computer vision, signal processing and LLM agent projects with full case studies.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name}: AI/ML engineer and data science student`, template: `%s | ${site.name}` },
+  title: { default: title, template: `%s | ${site.name}, AI/ML Engineer` },
   description,
-  openGraph: { type: "website", siteName: site.name, title: `${site.name}: AI/ML engineer and data science student`, description, locale: "en_IN" },
-  twitter: { card: "summary_large_image", title: site.name, description },
+  applicationName: `${site.name} portfolio`,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  keywords: ["Uttam Singh", "Uttam Singh AI ML engineer", "AI engineer", "machine learning engineer", "data scientist", "computer vision", "LLM agents", "portfolio", "Gurugram", "NorthCap University"],
+  openGraph: { type: "profile", siteName: site.name, title, description, locale: "en_IN", url: "/", firstName: "Uttam", lastName: "Singh" },
+  twitter: { card: "summary_large_image", title, description },
   alternates: { canonical: "/" },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  // Google Search Console: set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION in Vercel to the code from the HTML-tag method.
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } } : {}),
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0a1020" },
-    { media: "(prefers-color-scheme: light)", color: "#f4f7fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#060d22" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
   ],
 };
 
@@ -34,18 +45,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": `${site.url}/#person`,
     name: site.name,
     url: site.url,
-    jobTitle: "AI/ML engineer and data science student",
+    image: `${site.url}/images/personal/main-profile-pic.jpeg`,
+    jobTitle: "AI/ML Engineer",
+    description,
+    knowsAbout: skills.filter((s) => s.evidenceLevel === "demonstrated" || s.evidenceLevel === "working").map((s) => s.name),
     address: { "@type": "PostalAddress", addressLocality: "Gurugram", addressRegion: "Haryana", addressCountry: "IN" },
     alumniOf: { "@type": "CollegeOrUniversity", name: "The NorthCap University" },
     sameAs: [site.links.github, site.links.linkedin].filter(Boolean),
   };
+  const websiteLd = { "@context": "https://schema.org", "@type": "WebSite", name: `${site.name}, AI/ML Engineer`, url: site.url, author: { "@id": `${site.url}/#person` } };
   return (
     <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, websiteLd]) }} />
       </head>
       <body>
         <a href="#main" className="skip">Skip to content</a>
@@ -54,6 +70,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="main">{children}</main>
           <SiteFooter />
         </MotionRoot>
+        {process.env.VERCEL && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   );
