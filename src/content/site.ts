@@ -1,9 +1,9 @@
 /** Profile and site-level content. `null` means the owner has not supplied the value yet. */
 export const site = {
   name: "Uttam Singh",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://uttam-singh-portfolio.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://uttam-portfolio-dun.vercel.app",
   location: "Gurugram, Haryana, India",
-  headline: "AI/ML engineer and data science student",
+  headline: "AI/ML Engineer",
   roles: ["AI/ML Engineer", "Machine Learning Engineer", "Data Scientist"],
   academicStatus: "B.Tech in Computer Science and Engineering with a Data Science specialisation at The NorthCap University. Graduating May 2027.",
   intro:

@@ -36,9 +36,9 @@ export function ExperienceSections() {
         <p className="mt-2 mb-8 max-w-[62ch] text-muted">Three internships. Two ran in the same two months of 2025 and are different roles.</p>
         <ul className="space-y-6">
           {intern.map((e) => (
-            <li key={e.id} data-testid="exp-card" data-category="Internship" className="surface-card border-l-[6px] p-6 sm:p-9" style={{ borderLeftColor: "var(--blue)" }}>
+            <li key={e.id} data-testid="exp-card" data-category="Internship" className="surface-card reveal border-l-[6px] p-6 transition-shadow hover:shadow-xl sm:p-9" style={{ borderLeftColor: "var(--blue)" }}>
               <p className="text-sm font-medium text-accent-strong">{range(e)}{e.location ? ` · ${e.location}` : ""}</p>
-              <h3 className="serif mt-2 text-[1.75rem] leading-tight sm:text-[2.1rem]">{e.role}</h3>
+              <h3 className="serif mt-2 text-[1.75rem] font-extrabold leading-tight tracking-tight sm:text-[2.1rem]">{e.role}</h3>
               <p className="mt-1 text-lg text-muted">{e.organisation}</p>
               <p className="mt-4 max-w-[62ch] text-[1.0625rem]">{e.summary}</p>
               <Expander e={e} />
@@ -67,7 +67,7 @@ export function ExperienceSections() {
         <p className="mt-2 mb-6 max-w-[62ch] text-muted">Team participation, not employment. Results are placements, not winner awards.</p>
         <ul className="grid gap-4 md:grid-cols-2">
           {hack.map((e) => (
-            <li key={e.id} data-testid="exp-card" data-category="Hackathon" className="rounded-2xl border border-line bg-surface p-5">
+            <li key={e.id} data-testid="exp-card" data-category="Hackathon" className="reveal rounded-2xl border border-line bg-surface p-5 transition-transform hover:-translate-y-1">
               <p className="text-sm text-muted">{range(e)}{e.location ? ` · ${e.location}` : ""}</p>
               <h3 className="mt-1 text-lg font-semibold">{e.organisation}</h3>
               <p className="text-muted">{e.role}</p>

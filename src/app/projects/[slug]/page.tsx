@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ProjectArt } from "@/components/ProjectArt";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Image from "next/image";
@@ -80,10 +81,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <article>
-      <header className="wrap pt-14 pb-12 sm:pt-20">
+      <header className="band mb-14">
+        <div className="wrap grid items-center gap-10 pt-10 pb-12 sm:pt-14 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+        <div>
         <Link href="/projects" className="inline-flex min-h-11 items-center gap-2 text-muted hover:text-ink"><ArrowLeft size={16} aria-hidden /> All projects</Link>
         <p className="mt-6 text-muted">{p.cluster}{p.context ? `, ${p.context}` : ""}</p>
-        <h1 className="serif mt-2 text-[clamp(2.4rem,5.5vw,3.9rem)] leading-[1.05] tracking-[-0.02em]">{p.title}</h1>
+        <h1 className="serif mt-2 text-[clamp(2.4rem,5.5vw,3.9rem)] leading-[1.02] font-extrabold tracking-[-0.03em]">{p.title}</h1>
         <p className="mt-4 max-w-[48ch] text-xl text-muted">{p.tagline}</p>
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
           <StatusBadge status={p.status} />
@@ -92,6 +95,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           {p.startDate || p.endDate ? <span className="text-sm text-muted">{formatRange(p.startDate, p.endDate)}</span> : null}
         </div>
         <div className="mt-6"><Chips items={p.technologies} /></div>
+        </div>
+        <div className="hidden aspect-[40/17] overflow-hidden rounded-[22px] ring-1 ring-white/15 lg:block" style={{ background: "var(--band-2)" }}>
+          <ProjectArt cluster={p.cluster} seed={p.slug} />
+        </div>
+        </div>
       </header>
 
       <div className="wrap grid gap-12 lg:grid-cols-[14rem_minmax(0,1fr)]">
